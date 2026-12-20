@@ -19,7 +19,7 @@ scoop bucket add marsderp https://github.com/marsderp/scoop-bucket
 scoop install marsderp/d4dps
 ```
 
-New to Scoop? The [bucket's guide](https://github.com/marsderp/scoop-bucket#d4-dps) covers setting it up. You can also download the `.msi` from the [latest release](https://github.com/marsderp/packages/releases?q=d4dps&expanded=true).
+New to Scoop? The [bucket's guide](https://github.com/marsderp/scoop-bucket#d4-dps) covers setting it up. Or download from the [latest release](https://github.com/marsderp/packages/releases?q=d4dps&expanded=true): `D4DPS_<version>_x64_portable.exe` runs from any folder with no install and keeps its data in a `data` folder next to it, and the `.msi` installs it into Program Files.
 
 ## Screenshots
 
