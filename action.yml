@@ -3,7 +3,7 @@ description: >-
   Publishes one version of a marsderp app on marsderp/packages (GitHub
   Releases and Pages) and moves its update feed, Scoop manifest and
   Homebrew cask to it. Runs inside the app's own release job, so no
-  Actions artifacts are needed. See README "Releasing an app".
+  Actions artifacts are needed.
 inputs:
   app:
     description: Short app id, used in tags (<app>-v<version>), bucket/<app>.json and Casks/<app>.rb

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Publishes one version of a marsderp app on the host repo's GitHub Releases
 # (marsderp/packages) and points every channel at it. Run by action.yml (uses: marsderp/packages@main);
-# see README "Releasing an app".
+# see marsderp/nidi CLAUDE.md (private).
 #
 #   <app>-v<version>   release with the packages (permanent URLs)
 #   <app>-latest       release with only latest.json (the in-app update feed)
