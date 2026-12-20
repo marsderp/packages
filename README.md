@@ -1,11 +1,11 @@
 # marsderp packages
 
-Downloads for marsderp apps.
+Downloads for marsderp apps. Each app has a page with what it does and screenshots.
 
 | App | Windows | macOS | Linux |
 | --- | --- | --- | --- |
-| Nidi | [Scoop](https://github.com/marsderp/scoop-bucket#nidi) | [Homebrew](https://github.com/marsderp/homebrew-tap) | [apt and dnf](https://marsderp.github.io/packages/nidi/install) |
-| D4 DPS | [Scoop](https://github.com/marsderp/scoop-bucket#d4-dps) | | |
+| [Nidi](nidi/) | [Scoop](https://github.com/marsderp/scoop-bucket#nidi) | [Homebrew](https://github.com/marsderp/homebrew-tap) | [.deb and .rpm](https://github.com/marsderp/packages/releases?q=nidi&expanded=true) |
+| [D4 DPS](d4dps/) | [Scoop](https://github.com/marsderp/scoop-bucket#d4-dps) | | |
 
 Every version is on the [Releases](https://github.com/marsderp/packages/releases) page, if you'd rather download an installer by hand. The apps update themselves once installed.
 
