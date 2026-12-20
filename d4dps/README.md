@@ -1,3 +1,5 @@
+<img src="logo.svg" alt="" width="64" height="64">
+
 # D4 DPS
 
 A damage meter for Diablo IV. It reads the damage numbers on your screen and shows your DPS in a small overlay while you play. It doesn't read game memory, inject anything or change game files: it only looks at the screen, like you do.
