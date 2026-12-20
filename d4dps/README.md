@@ -6,7 +6,7 @@ A damage meter for Diablo IV. It reads the damage numbers on your screen and sho
 
 - In-game overlay with your live DPS (`DPS: 64.70 B`), shown only while Diablo IV is in focus. Clicks pass through it.
 - Handles every number size the game shows, from K to T and beyond, including values like `2,035,702T` and full numbers.
-- Every fight is saved. A Pit, Tower or Echoing Hatred run counts as one session; other fights end after 10 seconds without hits.
+- Every fight is saved. A whole Pit, Tower, Nightmare Dungeon, Echoing Hatred or Helltide run counts as one session; other fights end after 10 seconds without hits.
 - Compare two sessions: damage and DPS over time, lined up at the first hit, in absolute numbers or as a percentage.
 - Records: biggest hit, peak DPS and best average, per session and overall.
 - Works at any resolution and aspect ratio, ultrawide included.
@@ -50,3 +50,7 @@ Your records.
 <img src="screenshots/settings.png" alt="D4 DPS settings, each with a reset button" width="800">
 
 Settings, each with its own reset.
+
+## Source and license
+
+D4 DPS is open source under GPL-3.0-or-later. Source code, issues and pull requests: [marsderp/d4-dps](https://github.com/marsderp/d4-dps).

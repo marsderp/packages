@@ -11,4 +11,7 @@ Every version is on the [Releases](https://github.com/marsderp/packages/releases
 
 ## License
 
-The workflow, scripts and docs in this repo are MIT ([LICENSE](LICENSE)). The app packages attached to the releases are not covered by it: each app is proprietary, free to download and use, and may not be redistributed or modified. Its own terms come with the app.
+The workflow, scripts and docs in this repo are MIT ([LICENSE](LICENSE)). The app packages attached to the releases are not covered by it; each app has its own license:
+
+- **D4 DPS** is open source under GPL-3.0-or-later. Source: [marsderp/d4-dps](https://github.com/marsderp/d4-dps).
+- **nidi** is proprietary: free to download and use, but it may not be redistributed or modified.
