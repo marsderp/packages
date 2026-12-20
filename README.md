@@ -49,3 +49,7 @@ One fine-grained personal access token, stored as the `RELEASE_TOKEN` Actions se
 - Permissions: Contents, read and write (Metadata read is added automatically)
 
 When it expires, make a new one and update the secret in every app repo.
+
+## License
+
+The workflow, scripts and docs in this repo are MIT ([LICENSE](LICENSE)). The app packages attached to the releases are not covered by it: each app is proprietary, free to download and use, and may not be redistributed or modified. Its own terms come with the app.
