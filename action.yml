@@ -1,0 +1,62 @@
+name: Publish marsderp app
+description: >-
+  Publishes one version of a marsderp app on marsderp/packages (GitHub
+  Releases and Pages) and moves its update feed, Scoop manifest and
+  Homebrew cask to it. Runs inside the app's own release job, so no
+  Actions artifacts are needed. See README "Releasing an app".
+inputs:
+  app:
+    description: Short app id, used in tags (<app>-v<version>), bucket/<app>.json and Casks/<app>.rb
+    required: true
+  version:
+    description: Version, with or without a leading v
+    required: true
+  dist:
+    description: Directory with the packages, plus latest.json for the in-app updater
+    required: true
+  token:
+    description: Fine-grained PAT with Contents read and write on host_repo, bucket_repo and tap_repo
+    required: true
+  scoop_file:
+    description: File in dist that the Scoop manifest installs (empty skips Scoop)
+    default: ""
+  cask_file:
+    description: File in dist that the Homebrew cask installs (empty skips Homebrew)
+    default: ""
+  pages_dir:
+    description: Directory to serve on Pages under <app>/ (empty skips Pages)
+    default: ""
+  notes:
+    description: Release notes for <app>-v<version>
+    default: ""
+  host_repo:
+    default: marsderp/packages
+  bucket_repo:
+    default: marsderp/scoop-bucket
+  tap_repo:
+    default: marsderp/homebrew-tap
+  tap_token:
+    description: Token for tap_repo if token does not cover it
+    default: ""
+outputs:
+  feed_url:
+    description: URL of the app's latest.json
+    value: https://github.com/${{ inputs.host_repo }}/releases/download/${{ inputs.app }}-latest/latest.json
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        APP: ${{ inputs.app }}
+        VERSION: ${{ inputs.version }}
+        DIST: ${{ inputs.dist }}
+        SCOOP_FILE: ${{ inputs.scoop_file }}
+        CASK_FILE: ${{ inputs.cask_file }}
+        PAGES_DIR: ${{ inputs.pages_dir }}
+        NOTES: ${{ inputs.notes }}
+        HOST_REPO: ${{ inputs.host_repo }}
+        BUCKET_REPO: ${{ inputs.bucket_repo }}
+        TAP_REPO: ${{ inputs.tap_repo }}
+        GH_TOKEN: ${{ inputs.token }}
+        TAP_TOKEN: ${{ inputs.tap_token }}
+      run: '"$GITHUB_ACTION_PATH/.github/scripts/publish-app.sh"'

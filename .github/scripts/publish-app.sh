@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Publishes one version of a marsderp app on the host repo's GitHub Releases
-# (marsderp/packages) and points every channel at it. Called by .github/workflows/publish-app.yml;
+# (marsderp/packages) and points every channel at it. Run by action.yml (uses: marsderp/packages@main);
 # see README "Releasing an app".
 #
 #   <app>-v<version>   release with the packages (permanent URLs)
@@ -32,6 +32,8 @@ base="https://github.com/$host/releases/download/$tag"
 feed_url="https://github.com/$host/releases/download/$feed_tag/latest.json"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
+DIST=$(cd "$DIST" && pwd)
+[ -z "${PAGES_DIR:-}" ] || PAGES_DIR=$(cd "$PAGES_DIR" && pwd)
 bot=(-c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com")
 
 # Pushes HEAD of the clone in $1 to branch $2, rebasing on a concurrent push.

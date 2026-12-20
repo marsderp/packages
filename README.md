@@ -19,22 +19,21 @@ Scoop manifests live in [marsderp/scoop-bucket](https://github.com/marsderp/scoo
 
 ## Releasing an app
 
-An app's release workflow builds and signs its packages, uploads them as an Actions artifact, then calls the shared workflow:
+An app's release job builds and signs its packages into a folder, then runs the shared action from this repo in the same job:
 
 ```yaml
-  publish:
-    needs: prepare
-    uses: marsderp/packages/.github/workflows/publish-app.yml@main
-    with:
-      app: d4dps                  # tags, bucket/<app>.json, Casks/<app>.rb
-      version: ${{ inputs.tag }}  # v0.2.0 or 0.2.0
-      artifact: release-files     # packages, plus latest.json for the updater
-      scoop_file: D4DPS_0.2.0_x64_en-US.msi   # optional
-      cask_file: ""                           # optional, macOS package
-      pages_artifact: ""                      # optional, served under <app>/
-    secrets:
-      token: ${{ secrets.RELEASE_TOKEN }}
+      - uses: marsderp/packages@main
+        with:
+          app: d4dps                  # tags, bucket/<app>.json, Casks/<app>.rb
+          version: ${{ inputs.tag }}  # v0.2.0 or 0.2.0
+          dist: dist                  # packages, plus latest.json for the updater
+          scoop_file: D4DPS_0.2.0_x64_en-US.msi   # optional
+          cask_file: ""                           # optional, macOS package
+          pages_dir: ""                           # optional, served under <app>/
+          token: ${{ secrets.RELEASE_TOKEN }}
 ```
+
+It is a composite action ([action.yml](action.yml)), not a reusable workflow, so files never pass through Actions artifacts (private repos share a small artifact quota).
 
 `latest.json` may give each platform's `url` as a bare file name; the step turns it into the `<app>-v<version>` release URL. The order is packages, then the Scoop manifest, the cask and Pages, then the feed last, so nothing points at a file that is not there yet. Script: [.github/scripts/publish-app.sh](.github/scripts/publish-app.sh).
 
