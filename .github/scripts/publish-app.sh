@@ -19,7 +19,8 @@
 # and write on the host, bucket and tap repos). Optional: HOST_REPO (default
 # marsderp/packages), BUCKET_REPO (default marsderp/scoop-bucket), TAP_REPO
 # (default marsderp/homebrew-tap), TAP_TOKEN (default GH_TOKEN), SCOOP_FILE,
-# CASK_FILE, PAGES_DIR, NOTES.
+# CASK_FILE, PAGES_DIR, NOTES, KEEP (newest <app>-v* releases to keep,
+# default 10, 0 keeps all).
 set -euo pipefail
 
 host=${HOST_REPO:-marsderp/packages}
@@ -164,4 +165,18 @@ PY
   gh release upload "$feed_tag" "$work/latest.json" --repo "$host" --clobber
   echo "Feed: $feed_url"
   cat "$work/latest.json"
+fi
+
+# 4. Prune: keep the newest KEEP versions of this app. The one just
+# published is always among them, and it is what the feed, the Scoop
+# manifest and the cask point at.
+keep=${KEEP:-10}
+if [ "$keep" -gt 0 ]; then
+  gh release list --repo "$host" --limit 1000 --json tagName --jq '.[].tagName' |
+    { grep -E "^$APP-v[0-9]" || true; } | sed "s/^$APP-v//" | sort -V | head -n -"$keep" |
+    while read -r old; do
+      [ "$old" = "$version" ] && continue
+      echo "Pruning $APP-v$old"
+      gh release delete "$APP-v$old" --repo "$host" --yes --cleanup-tag
+    done
 fi

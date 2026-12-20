@@ -29,6 +29,9 @@ inputs:
   notes:
     description: Release notes for <app>-v<version>
     default: ""
+  keep:
+    description: Newest <app>-v* releases to keep in host_repo (0 keeps all)
+    default: "10"
   host_repo:
     default: marsderp/packages
   bucket_repo:
@@ -54,6 +57,7 @@ runs:
         CASK_FILE: ${{ inputs.cask_file }}
         PAGES_DIR: ${{ inputs.pages_dir }}
         NOTES: ${{ inputs.notes }}
+        KEEP: ${{ inputs.keep }}
         HOST_REPO: ${{ inputs.host_repo }}
         BUCKET_REPO: ${{ inputs.bucket_repo }}
         TAP_REPO: ${{ inputs.tap_repo }}
