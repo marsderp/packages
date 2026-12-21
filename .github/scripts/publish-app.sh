@@ -139,7 +139,9 @@ if [ -n "${PAGES_DIR:-}" ]; then
   cp -r "$PAGES_DIR"/. "$site/$APP/"
   touch "$site/.nojekyll"
   cd "$site"
-  git init -q -b gh-pages
+  # sha1 on purpose: newer runner images (ubuntu-26.04, git 2.56) create
+  # SHA-256 repositories by default, and GitHub refuses to receive them.
+  git init -q --object-format=sha1 -b gh-pages
   git add -A
   git "${bot[@]}" commit -q -m "$APP $version"
   git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${host}.git" gh-pages
