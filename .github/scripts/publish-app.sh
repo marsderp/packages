@@ -139,9 +139,14 @@ if [ -n "${PAGES_DIR:-}" ]; then
   cp -r "$PAGES_DIR"/. "$site/$APP/"
   touch "$site/.nojekyll"
   cd "$site"
-  # sha1 on purpose: newer runner images (ubuntu-26.04, git 2.56) create
-  # SHA-256 repositories by default, and GitHub refuses to receive them.
-  git init -q --object-format=sha1 -b gh-pages
+  # The orphan commit must use the host repository's hash algorithm: a
+  # SHA-256 host refuses a push from git init's default SHA-1 repository
+  # ("the receiving end does not support this repository's hash algorithm").
+  # A SHA-256 object id is 64 hex characters, a SHA-1 one 40.
+  host_head=$(git ls-remote "https://x-access-token:${GH_TOKEN}@github.com/${host}.git" HEAD | cut -f1)
+  format=sha1
+  [ "${#host_head}" -ne 64 ] || format=sha256
+  git init -q --object-format="$format" -b gh-pages
   git add -A
   git "${bot[@]}" commit -q -m "$APP $version"
   git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${host}.git" gh-pages
