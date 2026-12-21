@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Install Nidi</title>
+<!-- Template: linux-repos.sh fills in 0.24.1, https://marsderp.github.io/packages/nidi, https://github.com/marsderp/packages/releases/download/nidi-v0.24.1 and E98C A31A 0AD4 C158 BCE8 5AEE D8F4 017F 3575 D19D
+     and the shared step serves it on https://marsderp.github.io/packages/nidi/install. -->
+<style>
+  :root { --bg: #fbfaf7; --fg: #1d1b18; --muted: #6b665e; --code-bg: #f0ede6; --rule: #e2ddd2; --accent: #b87412; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17161a; --fg: #ece9e2; --muted: #a39d92; --code-bg: #242228; --rule: #33303a; --accent: #e9a23b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+  h1 { font-size: 1.9rem; margin: 0 0 0.25rem; }
+  h2 { font-size: 1.3rem; margin: 2.5rem 0 0.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 0.4rem; }
+  p, li { color: var(--fg); }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  pre { background: var(--code-bg); padding: 0.8rem 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  p code, li code { background: var(--code-bg); padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.9em; }
+  nav a { margin-right: 1rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Install Nidi</h1>
+<p class="muted">Version 0.24.1</p>
+<nav><a href="#mac">macOS</a><a href="#windows">Windows</a><a href="#apt">Ubuntu and Debian</a><a href="#dnf">Fedora</a></nav>
+
+<p>Nidi updates itself on every platform: when a new version is out, an arrow button appears in the sidebar. Click it, then Install.</p>
+
+<h2 id="mac">macOS 14 or later</h2>
+<p>Install with <a href="https://brew.sh">Homebrew</a>:</p>
+<pre><code>brew install --cask marsderp/tap/nidi</code></pre>
+<p>More, including uninstalling: <a href="https://github.com/marsderp/homebrew-tap#readme">the tap's guide</a>.</p>
+
+<h2 id="windows">Windows 10 and 11</h2>
+<p>Download and run <a href="https://github.com/marsderp/packages/releases/download/nidi-v0.24.1/Nidi_0.24.1_x64_en-US.msi">Nidi_0.24.1_x64_en-US.msi</a>. If SmartScreen shows "Windows protected your PC", click More info, then Run anyway.</p>
+
+<h2 id="apt">Ubuntu 22.04 or later, Debian 12 or later</h2>
+<p>Add the Nidi repository once. After that, <code>sudo apt upgrade</code> updates Nidi along with everything else.</p>
+<pre><code>sudo apt install -y curl
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://marsderp.github.io/packages/nidi/nidi.gpg | sudo tee /etc/apt/keyrings/nidi.gpg &gt; /dev/null
+curl -fsSL https://marsderp.github.io/packages/nidi/nidi.sources | sudo tee /etc/apt/sources.list.d/nidi.sources &gt; /dev/null
+sudo apt update
+sudo apt install nidi</code></pre>
+<p>The key is trusted for the Nidi repository only, not for your other sources.</p>
+
+<h3>Remove</h3>
+<pre><code>sudo apt remove nidi
+sudo rm /etc/apt/sources.list.d/nidi.sources /etc/apt/keyrings/nidi.gpg</code></pre>
+
+<h2 id="dnf">Fedora 41 or later</h2>
+<p>Add the Nidi repository once. After that, <code>sudo dnf upgrade</code> updates Nidi along with everything else.</p>
+<pre><code>sudo curl -fsSL -o /etc/yum.repos.d/nidi.repo https://marsderp.github.io/packages/nidi/nidi.repo
+sudo dnf install nidi</code></pre>
+<p>dnf asks once whether to import the Nidi key. Say yes if the fingerprint matches the one below.</p>
+
+<h3>Remove</h3>
+<pre><code>sudo dnf remove nidi
+sudo rm /etc/yum.repos.d/nidi.repo</code></pre>
+
+<h2 id="key">Signing key</h2>
+<p>The apt and dnf repositories and every .rpm are signed with this key:</p>
+<pre><code>E98C A31A 0AD4 C158 BCE8 5AEE D8F4 017F 3575 D19D</code></pre>
+<p>Public key: <a href="https://marsderp.github.io/packages/nidi/nidi.asc">nidi.asc</a> (text) or <a href="https://marsderp.github.io/packages/nidi/nidi.gpg">nidi.gpg</a> (binary, for apt).</p>
+
+<h3>Without a repository</h3>
+<p>Single packages, if you'd rather install by hand: <a href="https://github.com/marsderp/packages/releases/download/nidi-v0.24.1/Nidi_0.24.1_amd64.deb">.deb</a> or <a href="https://github.com/marsderp/packages/releases/download/nidi-v0.24.1/Nidi-0.24.1-1.x86_64.rpm">.rpm</a>. In-app updates still work.</p>
+</main>
+</body>
+</html>

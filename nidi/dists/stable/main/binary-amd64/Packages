@@ -1,0 +1,16 @@
+Package: nidi
+Architecture: amd64
+Version: 0.24.1
+Priority: optional
+Maintainer: marsderp
+Installed-Size: 18217
+Depends: libayatana-appindicator3-1, libayatana-appindicator3-1, libwebkit2gtk-4.1-0, libgtk-3-0
+Filename: v0.24.1/Nidi_0.24.1_amd64.deb
+Size: 7977358
+MD5sum: 22b395c9dff17345bb0c16bd85528cb1
+SHA1: 9976f50a6f52448578be21859c03577154dc65db
+SHA256: 96d557e9fe83ff7ee97eff7a9a40872f13bc50e3f493e781298128875eb7df31
+SHA512: 19afa18a8707efcea45d0aa9e2490511b81a1f63a39b5295801522d98ec63b36db41f848c35b7ec2af202f054209d4c190b1a2939b53cb1d02104dc338ad918e
+Description: Low-memory multi-service desktop app
+ (none)
+

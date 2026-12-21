@@ -1,0 +1,30 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Mon, 21 Dec 2026 07:46:33 +0000
+Description: Nidi
+Label: Nidi
+Origin: Nidi
+Suite: stable
+MD5Sum:
+ 5c2b7c2920dd31e2dff611001b5ad5e8              620 main/binary-amd64/Packages
+ 1ff783a7bbb3f95259fa88875e0b1d5e              439 main/binary-amd64/Packages.gz
+SHA1:
+ 170fc8acbecc1edcbe580387153e25ebab05835b              620 main/binary-amd64/Packages
+ a114a41cb853cdfdacbb075ddfff3e9204de80c6              439 main/binary-amd64/Packages.gz
+SHA256:
+ 8052ab4f4c4c9e14702272aa73b2b0c5d77239f1bb111a096f9466c170891249              620 main/binary-amd64/Packages
+ 421159e0043de98d59227cc32f5ec3e922e9beb8395c131fbf65c9695866f5da              439 main/binary-amd64/Packages.gz
+SHA512:
+ 4d59d11b82e089535a122d22879d8bcf4788061b432964dc675a72e257abb80d1c63b971a2da2d56db662b4dbcac24bda048708275a41a9261cbc16206514ddd              620 main/binary-amd64/Packages
+ a3509e4fe690a8bd2ae9e580443ac38f7a54175e71a8097589366b7c1c675fb00dde9b5d94da7871db84eb2a718d387ed107bb64ab1cadc70f31713e164c1eb7              439 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQTpjKMaCtTBWLzoWu7Y9AF/NXXRnQUCayjZWQAKCRDY9AF/NXXR
+naWeAQCX/Gkhj6sZwu8dtm+osO/wS83aPQlmyv3rWmGzQH0+rQD+INnXZBCCLWpC
+7SViWLVT4JW0+YO+FYRyBJfntXw8qgw=
+=ZpzT
+-----END PGP SIGNATURE-----
