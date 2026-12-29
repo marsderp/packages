@@ -1,0 +1,7 @@
+[nidi]
+name=Nidi
+baseurl=https://marsderp.github.io/packages/nidi
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://marsderp.github.io/packages/nidi/nidi.asc

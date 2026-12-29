@@ -1,0 +1,20 @@
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Tue, 29 Dec 2026 00:38:55 +0000
+Description: Nidi
+Label: Nidi
+Origin: Nidi
+Suite: stable
+MD5Sum:
+ 6f8f92ccc3b7c3c48ab5dea063927045              620 main/binary-amd64/Packages
+ 31162f1dfb0ccd4a89a87f0c8bed25d1              438 main/binary-amd64/Packages.gz
+SHA1:
+ 351a1f1db661f9cb045ea75fd29afb3605e8ed83              620 main/binary-amd64/Packages
+ b4f4a908f65202683b8ff4288a64417c03cb4059              438 main/binary-amd64/Packages.gz
+SHA256:
+ e06783621a619ee5837d85d4ffc7c98ae3106229f01f686ed794dfdba3b95f8d              620 main/binary-amd64/Packages
+ f6f565efc4c50a5e991b7e75cca76d5aae6e021d5c83615cbc9fc621f6c3d543              438 main/binary-amd64/Packages.gz
+SHA512:
+ 92f36e406f29803217a31ca4002fe602a69574651d82b517e02cb85d910e78355309ae514e8fc99cd8034015891c9db11e426ce532435f80c9fec30238db792f              620 main/binary-amd64/Packages
+ 429a3e9e624cef968ca82bb008dd01ab557739a8c1f6a772597ea63e23e34233e0f129339a3c85661670e2b7e0b558c100b0a3aa80d82c580deac015b249e010              438 main/binary-amd64/Packages.gz
